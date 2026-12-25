@@ -13,7 +13,7 @@ class GramBondhu extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'GramBondhu',
       theme: ThemeData(
-        colorSchemeSeed: Colors.green,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
         useMaterial3: true,
       ),
       home: const HomePage(),
@@ -30,130 +30,222 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.green,
         foregroundColor: Colors.white,
-        title: const Text(
-          'GramBondhu',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        actions: const [
-          Icon(Icons.notifications_outlined),
-          SizedBox(width: 15),
+        title: const Text('গ্রামবন্ধু'),
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.person),
+          ),
         ],
       ),
-      body: SingleChildScrollView(
+      body: ListView(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'স্বাগতম GramBondhu-তে!',
-              style: TextStyle(
-                fontSize: 23,
-                fontWeight: FontWeight.bold,
+        children: [
+          const Text(
+            'আপনার গ্রামের মানুষের সাথে যুক্ত থাকুন',
+            style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 20),
+          Card(
+            child: ListTile(
+              leading: const CircleAvatar(
+                backgroundColor: Colors.green,
+                child: Icon(Icons.chat, color: Colors.white),
               ),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'আপনার গ্রামের মানুষের সাথে যুক্ত থাকুন।',
-              style: TextStyle(fontSize: 15),
-            ),
-            const SizedBox(height: 25),
-
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.green.shade50,
-                borderRadius: BorderRadius.circular(15),
-              ),
-              child: const Column(
-                children: [
-                  Icon(Icons.location_on,
-                      color: Colors.green, size: 45),
-                  SizedBox(height: 10),
-                  Text(
-                    'আপনার আশেপাশের মানুষ',
-                    style: TextStyle(
-                      fontSize: 19,
-                      fontWeight: FontWeight.bold,
-                    ),
+              title: const Text('চ্যাট'),
+              subtitle: const Text('কাছের মানুষের সাথে কথা বলুন'),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const ChatPage(),
                   ),
-                  SizedBox(height: 5),
-                  Text('১ কিলোমিটারের মধ্যে সদস্য খুঁজুন'),
-                ],
+                );
+              },
+            ),
+          ),
+          Card(
+            child: ListTile(
+              leading: const CircleAvatar(
+                child: Icon(Icons.people),
               ),
+              title: const Text('কাছের মানুষ'),
+              subtitle: const Text('আশেপাশের সদস্য খুঁজুন'),
+              onTap: () => _message(context, 'কাছের মানুষ খোঁজার সুবিধা তৈরি হচ্ছে'),
             ),
-
-            const SizedBox(height: 25),
-            const Text(
-              'যোগাযোগ করুন',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
+          ),
+          Card(
+            child: ListTile(
+              leading: const CircleAvatar(
+                child: Icon(Icons.groups),
               ),
+              title: const Text('গ্রুপ চ্যাট'),
+              subtitle: const Text('বন্ধুদের সাথে গ্রুপে কথা বলুন'),
+              onTap: () => _message(context, 'গ্রুপ চ্যাট তৈরি হচ্ছে'),
             ),
-            const SizedBox(height: 15),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
-            featureCard(
-              context,
-              Icons.chat,
-              'মেসেজ চ্যাট',
-              'গ্রামের মানুষের সাথে কথা বলুন',
+class ChatPage extends StatefulWidget {
+  const ChatPage({super.key});
+
+  @override
+  State<ChatPage> createState() => _ChatPageState();
+}
+
+class _ChatPageState extends State<ChatPage> {
+  final TextEditingController controller = TextEditingController();
+  final List<String> messages = [];
+
+  void sendMessage() {
+    final message = controller.text.trim();
+    if (message.isEmpty) return;
+
+    setState(() {
+      messages.add(message);
+      controller.clear();
+    });
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.green,
+        foregroundColor: Colors.white,
+        titleSpacing: 0,
+        title: const Row(
+          children: [
+            CircleAvatar(
+              backgroundColor: Colors.white,
+              child: Icon(Icons.person, color: Colors.green),
             ),
-            featureCard(
-              context,
-              Icons.call,
-              'অডিও কল',
-              'সরাসরি কথা বলুন',
-            ),
-            featureCard(
-              context,
-              Icons.video_call,
-              'ভিডিও কল',
-              'ভিডিওতে কথা বলুন',
-            ),
-            featureCard(
-              context,
-              Icons.groups,
-              'গ্রুপ চ্যাট',
-              'সবাই মিলে আড্ডা দিন',
-            ),
-            featureCard(
-              context,
-              Icons.person,
-              'আমার প্রোফাইল',
-              'নিজের তথ্য দেখুন',
+            SizedBox(width: 10),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('গ্রামবন্ধু চ্যাট', style: TextStyle(fontSize: 17)),
+                Text(
+                  'স্থানীয় যোগাযোগ',
+                  style: TextStyle(fontSize: 11),
+                ),
+              ],
             ),
           ],
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Audio Call',
+            icon: const Icon(Icons.call),
+            onPressed: () => _message(
+              context,
+              'অডিও কল এখনো চালু হয়নি',
+            ),
+          ),
+          IconButton(
+            tooltip: 'Video Call',
+            icon: const Icon(Icons.videocam),
+            onPressed: () => _message(
+              context,
+              'ভিডিও কল এখনো চালু হয়নি',
+            ),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: messages.isEmpty
+                ? const Center(
+                    child: Text(
+                      'চ্যাট শুরু করুন 👋\n\nএখানে আপনার মেসেজ দেখা যাবে',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 17, color: Colors.grey),
+                    ),
+                  )
+                : ListView.builder(
+                    padding: const EdgeInsets.all(12),
+                    itemCount: messages.length,
+                    itemBuilder: (context, index) {
+                      return Align(
+                        alignment: Alignment.centerRight,
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(vertical: 5),
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Colors.green.shade100,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Text(messages[index]),
+                        ),
+                      );
+                    },
+                  ),
+          ),
+          SafeArea(
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.08),
+                    blurRadius: 5,
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: controller,
+                      decoration: InputDecoration(
+                        hintText: 'মেসেজ লিখুন...',
+                        filled: true,
+                        fillColor: Colors.grey.shade100,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(25),
+                          borderSide: BorderSide.none,
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 10,
+                        ),
+                      ),
+                      onSubmitted: (_) => sendMessage(),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  CircleAvatar(
+                    backgroundColor: Colors.green,
+                    child: IconButton(
+                      onPressed: sendMessage,
+                      icon: const Icon(Icons.send, color: Colors.white),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
+}
 
-  Widget featureCard(
-    BuildContext context,
-    IconData icon,
-    String title,
-    String subtitle,
-  ) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor: Colors.green.shade50,
-          child: Icon(icon, color: Colors.green),
-        ),
-        title: Text(
-          title,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        subtitle: Text(subtitle),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-        onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('$title - পরবর্তী ধাপে তৈরি হবে')),
-          );
-        },
-      ),
-    );
-  }
+void _message(BuildContext context, String text) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(text)),
+  );
 }

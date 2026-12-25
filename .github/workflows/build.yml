@@ -30,6 +30,7 @@ jobs:
       - name: Build APK
         run: |
           flutter create --org com.grambondhu --project-name=grambondhu .
+          python3 scripts/patch_manifest.py
           flutter pub get
           flutter build apk --release --split-per-abi
       - name: Upload APK

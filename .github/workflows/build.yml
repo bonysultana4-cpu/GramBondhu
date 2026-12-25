@@ -31,9 +31,9 @@ jobs:
         run: |
           flutter create --project-name=grambondhu .
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --split-per-abi
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: GramBondhu-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/*-release.apk

@@ -29,7 +29,7 @@ jobs:
 
       - name: Build APK
         run: |
-          flutter create --project-name=grambondhu .
+          flutter create --org com.grambondhu --project-name=grambondhu .
           flutter pub get
           flutter build apk --release --split-per-abi
       - name: Upload APK

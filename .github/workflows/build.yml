@@ -29,6 +29,6 @@ jobs:
 
       - name: Build APK
         run: |
-          flutter create .
+          flutter create --project-name=grambondhu .
           flutter pub get
           flutter build apk --release
